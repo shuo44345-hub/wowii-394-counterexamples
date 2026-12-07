@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.DS_Store
+*.olean
+*.ilean
+*.aux
+*.out
+*.toc
+*.synctex.gz
+/paper/*.log

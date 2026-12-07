@@ -1,0 +1,664 @@
+{
+  "finite_instance": {
+    "vertices": 15,
+    "edges": 20,
+    "connected": true,
+    "triangles": 0,
+    "degrees_in_matrix_order": [
+      3,
+      5,
+      3,
+      3,
+      2,
+      2,
+      2,
+      3,
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      1
+    ],
+    "matching_number": 7,
+    "example_maximum_matching": [
+      [
+        "a1",
+        "x1"
+      ],
+      [
+        "b1",
+        "b2"
+      ],
+      [
+        "c1",
+        "w1"
+      ],
+      [
+        "d1",
+        "z1"
+      ],
+      [
+        "a2",
+        "x2"
+      ],
+      [
+        "c2",
+        "w2"
+      ],
+      [
+        "d2",
+        "z2"
+      ]
+    ],
+    "degree_two_vertices": [
+      "x1",
+      "w1",
+      "z1",
+      "x2",
+      "w2",
+      "z2"
+    ],
+    "edges_joining_degree_two_vertices": 0,
+    "local_independence_in_matrix_order": [
+      3,
+      5,
+      3,
+      3,
+      2,
+      2,
+      2,
+      3,
+      4,
+      3,
+      3,
+      2,
+      2,
+      2,
+      1
+    ],
+    "minimum_local_independence": 1,
+    "minimum_local_independence_vertices": [
+      "y"
+    ],
+    "gamma2": 9,
+    "conjectured_upper_bound": 8,
+    "excess": 1,
+    "matrix_matches_construction": true,
+    "subsets_examined": 32768,
+    "two_dominating_sets_by_size_0_to_n": [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      64,
+      240,
+      337,
+      226,
+      79,
+      14,
+      1
+    ],
+    "minimum_two_dominating_set_count": 64,
+    "example_minimum_two_dominating_set": [
+      "a1",
+      "b1",
+      "c1",
+      "d1",
+      "a2",
+      "b2",
+      "c2",
+      "d2",
+      "y"
+    ]
+  },
+  "family_samples": [
+    {
+      "r": 1,
+      "vertices": 8,
+      "edges": 10,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 5,
+      "matching_number": 4,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 5,
+      "excess": 0,
+      "degree_two_vertex_count": 3,
+      "minimum_two_dominating_set_count": 8
+    },
+    {
+      "r": 2,
+      "vertices": 15,
+      "edges": 20,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 9,
+      "matching_number": 7,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 8,
+      "excess": 1,
+      "degree_two_vertex_count": 6,
+      "minimum_two_dominating_set_count": 64
+    },
+    {
+      "r": 3,
+      "vertices": 22,
+      "edges": 30,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 13,
+      "matching_number": 11,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 12,
+      "excess": 1,
+      "degree_two_vertex_count": 9,
+      "minimum_two_dominating_set_count": 512
+    },
+    {
+      "r": 4,
+      "vertices": 29,
+      "edges": 40,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 17,
+      "matching_number": 14,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 15,
+      "excess": 2,
+      "degree_two_vertex_count": 12,
+      "minimum_two_dominating_set_count": 4096
+    },
+    {
+      "r": 5,
+      "vertices": 36,
+      "edges": 50,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 21,
+      "matching_number": 18,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 19,
+      "excess": 2,
+      "degree_two_vertex_count": 15,
+      "minimum_two_dominating_set_count": 32768
+    },
+    {
+      "r": 6,
+      "vertices": 43,
+      "edges": 60,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 25,
+      "matching_number": 21,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 22,
+      "excess": 3,
+      "degree_two_vertex_count": 18,
+      "minimum_two_dominating_set_count": 262144
+    },
+    {
+      "r": 7,
+      "vertices": 50,
+      "edges": 70,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 29,
+      "matching_number": 25,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 26,
+      "excess": 3,
+      "degree_two_vertex_count": 21,
+      "minimum_two_dominating_set_count": 2097152
+    },
+    {
+      "r": 8,
+      "vertices": 57,
+      "edges": 80,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 33,
+      "matching_number": 28,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 29,
+      "excess": 4,
+      "degree_two_vertex_count": 24,
+      "minimum_two_dominating_set_count": 16777216
+    },
+    {
+      "r": 9,
+      "vertices": 64,
+      "edges": 90,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 37,
+      "matching_number": 32,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 33,
+      "excess": 4,
+      "degree_two_vertex_count": 27,
+      "minimum_two_dominating_set_count": 134217728
+    },
+    {
+      "r": 10,
+      "vertices": 71,
+      "edges": 100,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 41,
+      "matching_number": 35,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 36,
+      "excess": 5,
+      "degree_two_vertex_count": 30,
+      "minimum_two_dominating_set_count": 1073741824
+    },
+    {
+      "r": 11,
+      "vertices": 78,
+      "edges": 110,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 45,
+      "matching_number": 39,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 40,
+      "excess": 5,
+      "degree_two_vertex_count": 33,
+      "minimum_two_dominating_set_count": 8589934592
+    },
+    {
+      "r": 12,
+      "vertices": 85,
+      "edges": 120,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 49,
+      "matching_number": 42,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 43,
+      "excess": 6,
+      "degree_two_vertex_count": 36,
+      "minimum_two_dominating_set_count": 68719476736
+    },
+    {
+      "r": 13,
+      "vertices": 92,
+      "edges": 130,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 53,
+      "matching_number": 46,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 47,
+      "excess": 6,
+      "degree_two_vertex_count": 39,
+      "minimum_two_dominating_set_count": 549755813888
+    },
+    {
+      "r": 14,
+      "vertices": 99,
+      "edges": 140,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 57,
+      "matching_number": 49,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 50,
+      "excess": 7,
+      "degree_two_vertex_count": 42,
+      "minimum_two_dominating_set_count": 4398046511104
+    },
+    {
+      "r": 15,
+      "vertices": 106,
+      "edges": 150,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 61,
+      "matching_number": 53,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 54,
+      "excess": 7,
+      "degree_two_vertex_count": 45,
+      "minimum_two_dominating_set_count": 35184372088832
+    },
+    {
+      "r": 16,
+      "vertices": 113,
+      "edges": 160,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 65,
+      "matching_number": 56,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 57,
+      "excess": 8,
+      "degree_two_vertex_count": 48,
+      "minimum_two_dominating_set_count": 281474976710656
+    },
+    {
+      "r": 17,
+      "vertices": 120,
+      "edges": 170,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 69,
+      "matching_number": 60,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 61,
+      "excess": 8,
+      "degree_two_vertex_count": 51,
+      "minimum_two_dominating_set_count": 2251799813685248
+    },
+    {
+      "r": 18,
+      "vertices": 127,
+      "edges": 180,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 73,
+      "matching_number": 63,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 64,
+      "excess": 9,
+      "degree_two_vertex_count": 54,
+      "minimum_two_dominating_set_count": 18014398509481984
+    },
+    {
+      "r": 19,
+      "vertices": 134,
+      "edges": 190,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 77,
+      "matching_number": 67,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 68,
+      "excess": 9,
+      "degree_two_vertex_count": 57,
+      "minimum_two_dominating_set_count": 144115188075855872
+    },
+    {
+      "r": 20,
+      "vertices": 141,
+      "edges": 200,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 81,
+      "matching_number": 70,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 71,
+      "excess": 10,
+      "degree_two_vertex_count": 60,
+      "minimum_two_dominating_set_count": 1152921504606846976
+    },
+    {
+      "r": 21,
+      "vertices": 148,
+      "edges": 210,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 85,
+      "matching_number": 74,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 75,
+      "excess": 10,
+      "degree_two_vertex_count": 63,
+      "minimum_two_dominating_set_count": 9223372036854775808
+    },
+    {
+      "r": 22,
+      "vertices": 155,
+      "edges": 220,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 89,
+      "matching_number": 77,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 78,
+      "excess": 11,
+      "degree_two_vertex_count": 66,
+      "minimum_two_dominating_set_count": 73786976294838206464
+    },
+    {
+      "r": 23,
+      "vertices": 162,
+      "edges": 230,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 93,
+      "matching_number": 81,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 82,
+      "excess": 11,
+      "degree_two_vertex_count": 69,
+      "minimum_two_dominating_set_count": 590295810358705651712
+    },
+    {
+      "r": 24,
+      "vertices": 169,
+      "edges": 240,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 97,
+      "matching_number": 84,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 85,
+      "excess": 12,
+      "degree_two_vertex_count": 72,
+      "minimum_two_dominating_set_count": 4722366482869645213696
+    },
+    {
+      "r": 25,
+      "vertices": 176,
+      "edges": 250,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 101,
+      "matching_number": 88,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 89,
+      "excess": 12,
+      "degree_two_vertex_count": 75,
+      "minimum_two_dominating_set_count": 37778931862957161709568
+    },
+    {
+      "r": 26,
+      "vertices": 183,
+      "edges": 260,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 105,
+      "matching_number": 91,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 92,
+      "excess": 13,
+      "degree_two_vertex_count": 78,
+      "minimum_two_dominating_set_count": 302231454903657293676544
+    },
+    {
+      "r": 27,
+      "vertices": 190,
+      "edges": 270,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 109,
+      "matching_number": 95,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 96,
+      "excess": 13,
+      "degree_two_vertex_count": 81,
+      "minimum_two_dominating_set_count": 2417851639229258349412352
+    },
+    {
+      "r": 28,
+      "vertices": 197,
+      "edges": 280,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 113,
+      "matching_number": 98,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 99,
+      "excess": 14,
+      "degree_two_vertex_count": 84,
+      "minimum_two_dominating_set_count": 19342813113834066795298816
+    },
+    {
+      "r": 29,
+      "vertices": 204,
+      "edges": 290,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 117,
+      "matching_number": 102,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 103,
+      "excess": 14,
+      "degree_two_vertex_count": 87,
+      "minimum_two_dominating_set_count": 154742504910672534362390528
+    },
+    {
+      "r": 30,
+      "vertices": 211,
+      "edges": 300,
+      "connected": true,
+      "triangles": 0,
+      "gamma2": 121,
+      "matching_number": 105,
+      "edges_joining_degree_two_vertices": 0,
+      "minimum_local_independence": 1,
+      "minimum_local_independence_vertices": [
+        "y"
+      ],
+      "conjectured_upper_bound": 106,
+      "excess": 15,
+      "degree_two_vertex_count": 90,
+      "minimum_two_dominating_set_count": 1237940039285380274899124224
+    }
+  ],
+  "scope": "Exact finite checks only; the theorem for all r uses the combinatorial proof."
+}

@@ -1,0 +1,2 @@
+'WOW394.explicit_refutation' depends on axioms: [Lean.ofReduceBool]
+'WOW394.premises' depends on axioms: [Lean.ofReduceBool]

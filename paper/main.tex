@@ -1,0 +1,164 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=22mm]{geometry}
+\usepackage[hidelinks]{hyperref}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\G}{G_r}
+\newcommand{\gam}{\gamma_2}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\title{An Infinite Family of Counterexamples to\\Graffiti.pc Conjecture 394}
+\author{Shuo Chen\\\small Zhejiang University}
+\date{7 December 2026 --- Research manuscript (not peer reviewed)}
+\hypersetup{pdftitle={An Infinite Family of Counterexamples to Graffiti.pc Conjecture 394},pdfauthor={Shuo Chen}}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Conjecture 394 in \emph{Written on the Wall II} proposes an upper bound on the 2-domination number of a connected graph in terms of its matching number, the number of edges joining two degree-two vertices, and the number of vertices of minimum local independence. We construct a family of connected triangle-free graphs $G_r$ of order $7r+1$ for which the two sides of the proposed inequality differ by exactly $\lfloor r/2\rfloor$. The first counterexample in this family has 15 vertices and 20 edges, with 2-domination number 9 and proposed upper bound 8. Consequently no fixed additive constant repairs the conjecture. The main argument is combinatorial and does not depend on computation. Independent Python checks include exhaustive enumeration on the 15-vertex graph; two standalone Lean 4 certificates are confined to that graph.
+\end{abstract}
+\noindent\textbf{Keywords:} 2-domination; matching number; local independence; triangle-free graphs; Graffiti.pc.
+
+\section{The conjecture and notation}
+Throughout, graphs are finite, simple and undirected. For a graph $G$, let $N_G(v)$ denote the open neighborhood of $v$, let $d_G(v)=|N_G(v)|$, and let $G[S]$ denote the induced subgraph on a vertex set $S\subseteq V(G)$. A set $D\subseteq V(G)$ is \emph{2-dominating} if
+\[
+  |N_G(v)\cap D|\ge 2 \qquad (v\in V(G)\setminus D).
+\]
+The 2-domination number $\gam(G)$ is the minimum cardinality of such a set. The matching number $\mu(G)$ is the maximum number of pairwise vertex-disjoint edges, and $\alpha(G)$ is the maximum size of an independent vertex set. Define
+\begin{align*}
+  \lambda_G(v)&=\alpha\bigl(G[N_G(v)]\bigr), &
+  A_2(G)&=\{v\in V(G):d_G(v)=2\},\\
+  M(G)&=\{v\in V(G):\lambda_G(v)=\min_{u\in V(G)}\lambda_G(u)\},\\
+  B(G)&=\mu(G)+|E(G[A_2(G)])|+|M(G)|.
+\end{align*}
+
+Conjecture 394, announced in January 2010 in the \emph{Written on the Wall II} register \cite{wowii}, asserts that for a connected graph $G$ of order $n>2$,
+\begin{equation}\label{eq:conjecture}
+  \gam(G)\le \mu(G)+|E(G[A_2(G)])|+|M(G)|=B(G).
+\end{equation}
+This is a notation-normalized restatement, rather than a verbatim transcription. The published formula and the sets indexed by $A_2$ and $M$ agree with the machine-readable entry and its linked definitions. In particular, the middle term counts unordered edges with both endpoints of degree exactly two; the last is the \emph{number} of vertices that attain the minimum local independence, not the minimum itself. The standard at-least-two interpretation of 2-domination is explicit in DeLaVi\~na et al.~\cite{graffiti}. The register still marked entry 394 open when checked on 7 December 2026.
+
+\section{Construction and exact invariants}
+Let $H$ be the seven-vertex graph formed from $K_4$ with vertices $a,b,c,d$ by subdividing the three edges $ab,bc,cd$ once each, using new vertices $x,w,z$, respectively. Precisely,
+\begin{align*}
+ V(H)&=\{a,b,c,d,x,w,z\},\\
+ E(H)&=\{ax,xb,bw,wc,cz,zd,ac,ad,bd\},
+\end{align*}
+where $uv$ denotes the unordered edge $\{u,v\}$. For an integer $r\ge 1$, take $r$ vertex-disjoint copies $H_i$ of $H$ with subscripts $i=1,\ldots,r$. Add $b_i b_{i+1}$ for $1\le i<r$, and add one new vertex $y$ and the edge $yb_1$. The resulting graph is $G_r$.
+
+The copies are connected, as is their chain together with $y$. Within a copy, the two neighbors of each inserted vertex are nonadjacent, and the edges between original vertices form the path $c-a-d-b$. Thus each copy contains no triangle. The added edges are bridges, so the full graph is triangle-free. The order and size are
+\[
+ |V(G_r)|=7r+1,\qquad |E(G_r)|=9r+(r-1)+1=10r.
+\]
+The degrees of $a_i,c_i,d_i$ are three, while $d_{G_r}(b_i)=4+\mathbf{1}_{i<r}$; the three inserted vertices of each copy have degree two, and $d_{G_r}(y)=1$. Here $\mathbf{1}_{i<r}$ equals one if $i<r$ and zero otherwise. The formula includes the boundary case $r=1$.
+
+\begin{theorem}\label{thm:main}
+For every integer $r\ge 1$, the graph $G_r$ satisfies
+\begin{align*}
+ \gam(G_r)&=4r+1, & \mu(G_r)&=3r+\floor{\frac{r+1}{2}}=\floor{\frac{7r+1}{2}},\\
+ |E(G_r[A_2(G_r)])|&=0, & |M(G_r)|&=1.
+\end{align*}
+In particular,
+\begin{equation}\label{eq:gap}
+ \gam(G_r)-B(G_r)=\floor{\frac{r}{2}}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix any 2-dominating set $D$ of $G_r$ and one copy $H_i$. Omit its subscripts temporarily and put $S=D\cap\{a,b,c,d\}$. Let $P$ be the auxiliary path on the original four vertices with edges $ab,bc,cd$; these are the edges that were subdivided in $H$.
+
+If an inserted vertex corresponding to an edge $uv$ of $P$ is outside $D$, both of its neighbors $u,v$ belong to $S$. Thus at most $|E(P[S])|$ of the three inserted vertices are outside $D$. It follows that
+\begin{equation}\label{eq:block}
+ |D\cap V(H_i)|\ge |S|+3-|E(P[S])|.
+\end{equation}
+The set $S$ cannot be empty: if it were, $a$ would be outside $D$ and have at most one neighbor in $D$, since its neighbors are $x,c,d$ and it has no neighbor outside the copy. The path induces a forest on any nonempty subset, so $|E(P[S])|\le |S|-1$. Equation~\eqref{eq:block} gives $|D\cap V(H_i)|\ge 4$. This argument holds in every copy, even when $b_i$ has neighbors in other copies. Since $y$ has degree one, it must also belong to $D$. Hence $|D|\ge 4r+1$.
+
+Conversely, the set $\{a_i,b_i,c_i,d_i:1\le i\le r\}\cup\{y\}$ has size $4r+1$. Every vertex outside it is an inserted vertex with both neighbors in the set. This proves the formula for $\gam(G_r)$.
+
+For the matching number, first choose $a_i x_i,c_i w_i,d_i z_i$ in each copy. These $3r$ edges are pairwise disjoint. The remaining unmatched vertices induce the path $y,b_1,\ldots,b_r$, from which one can take $\lfloor(r+1)/2\rfloor$ disjoint edges. The resulting matching has $\lfloor(7r+1)/2\rfloor$ edges. No matching can use more than half the vertices, rounded down, so this matching is maximum.
+
+The degree-two set consists precisely of $x_i,w_i,z_i$ for $1\le i\le r$. It is independent, whence $|E(G_r[A_2(G_r)])|=0$. In a triangle-free graph every open neighborhood is independent, so $\lambda_{G_r}(v)=d_{G_r}(v)$ for all vertices. Since $y$ is uniquely of minimum degree, $M(G_r)=\{y\}$ and $|M(G_r)|=1$.
+
+Combining the four equalities gives $B(G_r)=3r+\lfloor(r+1)/2\rfloor+1$ and
+\[
+ \gam(G_r)-B(G_r)=r-\floor{\frac{r+1}{2}}=\floor{\frac{r}{2}},
+\]
+as required.
+\end{proof}
+
+\begin{corollary}
+Conjecture 394 is false. For every $r\ge 2$, $G_r$ is a counterexample. More strongly, for each real constant $C$ there is a connected triangle-free graph $G$ of order greater than two with $\gam(G)>B(G)+C$.
+\end{corollary}
+\begin{proof}
+Take $G=G_r$ with an integer $r\ge2$ large enough that $\lfloor r/2\rfloor>C$, and apply Theorem~\ref{thm:main}. The case $r=1$ satisfies the proposed bound with equality.
+\end{proof}
+
+\section{The 15-vertex counterexample}
+Take $r=2$. We label the vertices $0$ through $14$ in the order
+\[
+ a_1,b_1,c_1,d_1,x_1,w_1,z_1,\quad a_2,b_2,c_2,d_2,x_2,w_2,z_2,\quad y.
+\]
+The degree sequence in this labeling is $(3,5,3,3,2,2,2,3,4,3,3,2,2,2,1)$, whose sum is 40. Hence there are 20 edges. By Theorem~\ref{thm:main},
+\[
+ \gam(G_2)=9>8=7+0+1=B(G_2).
+\]
+A minimum 2-dominating set and a maximum matching, respectively, are
+\begin{gather*}
+ \{0,1,2,3,7,8,9,10,14\},\\
+ \{\{0,4\},\{2,5\},\{3,6\},\{7,11\},\{9,12\},\{10,13\},\{1,14\}\}.
+\end{gather*}
+The adjacency matrix is given in Appendix~\ref{app:matrix}. No claim is made that there is no counterexample of order less than 15.
+
+\section{Verification and limitations}
+The proof in Section 2 applies to every positive integer $r$ independently of any software. The companion Python materials reproduce the 15-vertex adjacency matrix, test its symmetry, zero diagonal, connectivity and triangle-freeness, enumerate all $2^{15}=32{,}768$ subsets of vertices for 2-domination, and compute the matching number and the local independence numbers exactly. The counts by size of 2-dominating sets in $G_2$ are as follows:
+\begin{center}
+\begin{tabular}{c|rrrrrrrr}
+ Size & $0$--$8$ & $9$ & $10$ & $11$ & $12$ & $13$ & $14$ & $15$\\\hline
+ Count & $0$ each & $64$ & $240$ & $337$ & $226$ & $79$ & $14$ & $1$
+\end{tabular}
+\end{center}
+Each local independence number agrees with the corresponding degree listed in Section 3. In particular the only minimizer is vertex 14. The independent Python verifier also checks the formulas for $1\le r\le30$ and compares the block-based counting algorithm with full subset enumeration for $r=1,2,3$. These checks are finite in scope and do not replace the proof of Theorem~\ref{thm:main}.
+
+Two standalone Lean files check this same finite instance using their own finite-graph definitions. Both were independently rerun on Lean 4.19.0 (commit \texttt{6caaee842e94}), with exit code zero. The original \texttt{Counterexample394.lean} uses \texttt{native\_decide}; its axiom audit lists \texttt{Lean.ofReduceBool}, which incorporates trust in compiled computation.
+
+The supplementary certificate, \texttt{Counterexample394Pure.lean}, proves a lower bound for arbitrary Boolean membership assignments on the 15 vertices by two local block arguments, verifies a 9-element witness and the right-hand-side terms, and uses kernel reduction and proof composition rather than \texttt{native\_decide}. Its final refutation depends on \texttt{propext} and \texttt{Quot.sound}, not \texttt{Lean.ofReduceBool} or \texttt{sorryAx}. Additional kernel checks in \texttt{SanityChecks.lean} verify the equality of both adjacency tables, row validity, triangle-freeness, and further numerical properties. See the Lean reproduction notes for exact statements, logs and commands.
+
+Neither file proves Theorem~\ref{thm:main} for arbitrary $r$ in Lean, nor does either import or establish a bridge to the conjecture declaration using Mathlib in the Formal Conjectures project. The proposed upstream declaration in PR~\#9281 \cite{formal} was unfinished when checked; its body ends in \texttt{sorry}. Refuting that declaration within its own formal interface would be a separate task.
+
+The closely related result of DeLaVi\~na et al.~\cite[Corollary 4]{bounds} establishes $\gamma_k(G)\le\mu(G)$ when $\delta(G)\ge 2k-1$. For $k=2$ this requires minimum degree at least three, and therefore does not apply to $G_r$, whose minimum degree is one. This manuscript makes no claim to priority or to an exhaustive review of all prior solutions. The official register's displayed status is not evidence of novelty, and the result has not been independently peer reviewed.
+
+\paragraph{AI-assistance disclosure.} This manuscript is the product of an AI-assisted research project coordinated by Shuo Chen. ChatGPT-based agents contributed substantially to the counterexample construction, combinatorial argument, computational verification, formal certificates and manuscript preparation. The repository is provided for scrutiny and reproducibility; it does not represent endorsement by the original conjecture maintainers, the Formal Conjectures project, or Zhejiang University.
+
+\appendix
+\section{Adjacency matrix of \texorpdfstring{$G_2$}{G2}}\label{app:matrix}
+Rows and columns follow the labeling in Section 3. Each row below contains fifteen entries, starting at column 0. A 1 indicates an edge. The matrix is symmetric with zero diagonal.
+\begin{center}
+\begin{tabular}{r@{\quad}l}
+\textbf{Row}&\textbf{Columns 0--14}\\\hline
+0&\texttt{001110000000000}\\
+1&\texttt{000111001000001}\\
+2&\texttt{100001100000000}\\
+3&\texttt{110000100000000}\\
+4&\texttt{110000000000000}\\
+5&\texttt{011000000000000}\\
+6&\texttt{001100000000000}\\
+7&\texttt{000000000111000}\\
+8&\texttt{010000000011100}\\
+9&\texttt{000000010000110}\\
+10&\texttt{000000011000010}\\
+11&\texttt{000000011000000}\\
+12&\texttt{000000001100000}\\
+13&\texttt{000000000110000}\\
+14&\texttt{010000000000000}
+\end{tabular}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{wowii} E. DeLaVi\~na, \emph{Written on the Wall II: Conjectures of Graffiti.pc}, entry 394 (announced January 2010), University of Houston--Downtown. \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/}{Register}; \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/conjectures.json}{machine-readable conjectures} and \href{https://www.uhd.edu/academics/sciences/mathematics-statistics/wowii/files/definitions.json}{definitions} (accessed 7 December 2026).
+\bibitem{bounds} E. DeLaVi\~na, W. Goddard, M. A. Henning, R. Pepper and E. R. Vaughan, Bounds on the $k$-domination number of a graph, \emph{Applied Mathematics Letters} \textbf{24} (2011), 996--998. \href{https://doi.org/10.1016/j.aml.2011.01.013}{doi:10.1016/j.aml.2011.01.013}.
+\bibitem{graffiti} E. DeLaVi\~na, C. E. Larson, R. Pepper and B. Waller, Graffiti.pc on the 2-domination number of a graph, \emph{Congressus Numerantium} \textbf{203} (2010), 15--32. \href{https://www.uhd.edu/documents/academics/sciences/gpcon2-dominmay17.pdf}{Author-hosted manuscript}.
+\bibitem{formal} Formal Conjectures contributors, \emph{Add 7 open 2-domination conjectures}, GitHub pull request \href{https://github.com/google-deepmind/formal-conjectures/pull/9281}{\#9281}, December 2026. \href{https://github.com/boraberk/formal-conjectures/blob/d688c5f4847c89d25c2415fbc05ba7e3eab68222/FormalConjectures/WrittenOnTheWallII/GraphConjecture394.lean}{Proposed declaration at commit \texttt{d688c5f}} (checked 7 December 2026).
+\end{thebibliography}
+\end{document}

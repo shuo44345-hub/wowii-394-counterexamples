@@ -1,0 +1,29 @@
+Date: 2026-12-07 (Asia/Shanghai)
+Toolchain asset: https://github.com/leanprover/lean4/releases/download/v4.19.0/lean-4.19.0-windows.zip
+Downloaded asset SHA-256: 2c197a74b6d9c4d46363e34e06591165ed848237ba66de849f8b8d5539eb3895 (locally computed)
+
+> lean --version
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+
+> lean -o Counterexample394Pure.olean Counterexample394Pure.lean
+'WOW394Pure.no_dominating_set_under_bound' depends on axioms: [propext, Quot.sound]
+'WOW394Pure.upper_witness' does not depend on any axioms
+'WOW394Pure.premises' does not depend on any axioms
+Exit code: 0
+
+> lean -o Counterexample394.olean Counterexample394.lean
+'WOW394.explicit_refutation' depends on axioms: [Lean.ofReduceBool]
+'WOW394.premises' depends on axioms: [Lean.ofReduceBool]
+Exit code: 0
+
+> lean SanityChecks.lean (LEAN_PATH set to current directory)
+'WOW394Checks.same_adjacency' does not depend on any axioms
+'WOW394Checks.valid_rows' does not depend on any axioms
+'WOW394Checks.triangle_free' does not depend on any axioms
+'WOW394Checks.edge_count' does not depend on any axioms
+'WOW394Checks.local_values' does not depend on any axioms
+'WOW394Checks.degrees' does not depend on any axioms
+'WOW394Checks.minimum_local' does not depend on any axioms
+Exit code: 0
+
+Normalized axiom output from both original certificates matches the supplied logs. Both originals are byte-identical to the uploaded source files. Both adjacency tables match the supplied CSV matrix in every row.

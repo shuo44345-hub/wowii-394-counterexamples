@@ -1,0 +1,116 @@
+{
+  "vertices": 15,
+  "edges": 20,
+  "connected": true,
+  "triangles": 0,
+  "degrees_in_matrix_order": [
+    3,
+    5,
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    4,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1
+  ],
+  "subsets_examined": 32768,
+  "gamma2": 9,
+  "two_dominating_sets_by_size_0_to_n": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    64,
+    240,
+    337,
+    226,
+    79,
+    14,
+    1
+  ],
+  "example_minimum_two_dominating_set": [
+    "a1",
+    "b1",
+    "c1",
+    "d1",
+    "a2",
+    "b2",
+    "c2",
+    "d2",
+    "y"
+  ],
+  "matching_number": 7,
+  "example_maximum_matching": [
+    [
+      "a1",
+      "x1"
+    ],
+    [
+      "b1",
+      "b2"
+    ],
+    [
+      "c1",
+      "w1"
+    ],
+    [
+      "d1",
+      "z1"
+    ],
+    [
+      "a2",
+      "x2"
+    ],
+    [
+      "c2",
+      "w2"
+    ],
+    [
+      "d2",
+      "z2"
+    ]
+  ],
+  "degree_two_vertices": [
+    "x1",
+    "w1",
+    "z1",
+    "x2",
+    "w2",
+    "z2"
+  ],
+  "edges_joining_degree_two_vertices": 0,
+  "local_independence_in_matrix_order": [
+    3,
+    5,
+    3,
+    3,
+    2,
+    2,
+    2,
+    3,
+    4,
+    3,
+    3,
+    2,
+    2,
+    2,
+    1
+  ],
+  "minimum_local_independence_vertices": [
+    "y"
+  ],
+  "conjectured_upper_bound": 8,
+  "excess": 1
+}
