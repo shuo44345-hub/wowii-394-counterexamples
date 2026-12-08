@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use this research manuscript or its verification materials, please cite this repository."
+title: "An Infinite Family of Counterexamples to Graffiti.pc Conjecture 394"
+authors:
+  - family-names: Chen
+    given-names: Shuo
+    affiliation: Zhejiang University
+type: software
+repository-code: https://github.com/shuo44345-hub/wowii-394-counterexamples
+date-released: 2026-12-07
+abstract: "AI-assisted research manuscript and independently checkable finite graph certificates. The infinite family is proved combinatorially in the manuscript. The Lean certificates cover only the explicit 15-vertex graph. Not peer reviewed."
+preferred-citation:
+  type: unpublished
+  title: "An Infinite Family of Counterexamples to Graffiti.pc Conjecture 394"
+  authors:
+    - family-names: Chen
+      given-names: Shuo
+  year: 2026
+  url: https://github.com/shuo44345-hub/wowii-394-counterexamples
