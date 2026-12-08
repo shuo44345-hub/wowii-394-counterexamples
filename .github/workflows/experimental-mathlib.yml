@@ -1,0 +1,32 @@
+name: Experimental Mathlib bridge
+on:
+  workflow_dispatch:
+  pull_request:
+    paths:
+      - 'mathlib/**'
+      - '.github/workflows/experimental-mathlib.yml'
+permissions:
+  contents: read
+jobs:
+  bridge:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: boraberk/formal-conjectures
+          ref: d688c5f4847c89d25c2415fbc05ba7e3eab68222
+          path: upstream
+          persist-credentials: false
+      - name: Install elan
+        run: |
+          curl --fail --silent --show-error --location https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Build exact upstream imports and try draft
+        working-directory: upstream
+        run: |
+          lean --version
+          lake exe cache get
+          lake build FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Domination FormalConjecturesForMathlib.Combinatorics.SimpleGraph.Independence
+          lake env lean ../mathlib/WOW394Bridge.lean
