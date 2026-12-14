@@ -38,8 +38,8 @@ theorem adjLoopless : ∀ u : Fin 15, ¬ adj u u := by decide
 
 def graph : SimpleGraph (Fin 15) where
   Adj := adj
-  symm := fun {u v} h => adjSymm u v h
-  loopless := adjLoopless
+  symm := ⟨fun u v h => adjSymm u v h⟩
+  loopless := ⟨adjLoopless⟩
 
 instance : DecidableRel graph.Adj := fun u v =>
   inferInstanceAs (Decidable (adj u v))
